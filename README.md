@@ -1,5 +1,10 @@
 # Hansa Automation Suite
 
+| # | Module Title | Description | Progress % |
+|---|---|---|---|
+| 1 | Sign-up | Sign-up form, OTP, password creation, onboarding, Hansa free trial, and dashboard check | 100 |
+| 2 | Sign-in | Sign-in page and test (test currently disabled) | 20 |
+
 UI automation for the Hansa AI staging environment, built with Selenium WebDriver (Java 21), TestNG, and Maven. The suite follows the Page Object Model: one page class per screen, one test class per module.
 
 ## Project structure
@@ -66,10 +71,3 @@ Test data and config values can be overridden from the command line, for example
 - Test data lives in `testdata/`, and environment settings and secrets live in `config/`.
 - Test classes do not contain locators, and page classes do not contain assertions.
 - Do not add comments to code files.
-
-## Modules
-
-| Module | Test class | Status |
-|---|---|---|
-| Sign-up (including onboarding and Hansa free trial) | `SignUpTest` | Code complete, end-to-end run in progress |
-| Sign-in | `SignInTest` | Page and test written, test disabled until verified |
