@@ -22,6 +22,7 @@ public class SignUpTest extends BaseTest {
         SignUpPage signUpPage = signUpPage();
         signUpPage.open();
 
+        Properties config = ConfigReader.loadConfig();
         Properties signupData = ConfigReader.loadTestData("signup");
         Properties onboardingData = ConfigReader.loadTestData("onboarding");
 
@@ -35,7 +36,7 @@ public class SignUpTest extends BaseTest {
 
         signUpPage.clickVerifyAndContinue();
 
-        String password = signupData.getProperty("signup.password");
+        String password = config.getProperty("signup.password");
         signUpPage.enterPassword(password);
         signUpPage.enterConfirmPassword(password);
         signUpPage.clickCreatePasswordContinue();

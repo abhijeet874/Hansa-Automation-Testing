@@ -12,6 +12,11 @@ import hansa.utils.InputDelay;
 public class SignInPage {
 
     private static final String LOGIN_PATH = "/login";
+    private static final String AGENTS_PATH = "/agents";
+
+    private static final By EMAIL_FIELD = By.xpath("//input[@type='email']");
+    private static final By PASSWORD_FIELD = By.xpath("//input[@type='password']");
+    private static final By LOGIN_BTN = By.xpath("//button[@id='login-login-btn']");
 
     private final WebDriver driver;
     private final WebDriverWait wait;
@@ -27,19 +32,17 @@ public class SignInPage {
     }
 
     public void enterEmail(String email) {
-        WebElement emailField = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@type='email']")));
-        emailField.sendKeys(email);
+        visible(EMAIL_FIELD).sendKeys(email);
         InputDelay.pause();
     }
 
     public void enterPassword(String password) {
-        WebElement passwdField = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@type='password']")));
-        passwdField.sendKeys(password);
+        visible(PASSWORD_FIELD).sendKeys(password);
         InputDelay.pause();
     }
 
     public void clickLogin() {
-        WebElement loginBtn = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//button[@id='login-login-btn']")));
+        WebElement loginBtn = visible(LOGIN_BTN);
         wait.until(ExpectedConditions.elementToBeClickable(loginBtn));
         loginBtn.click();
         InputDelay.pause();
@@ -50,5 +53,13 @@ public class SignInPage {
         enterEmail(email);
         enterPassword(password);
         clickLogin();
+    }
+
+    public void waitForAgentsPage() {
+        wait.until(ExpectedConditions.urlContains(AGENTS_PATH));
+    }
+
+    private WebElement visible(By locator) {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 }
