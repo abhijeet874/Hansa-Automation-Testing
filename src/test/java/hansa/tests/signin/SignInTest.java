@@ -13,10 +13,10 @@ public class SignInTest extends BaseTest {
     @Test(enabled = false)
     public void loginToStaging() throws InterruptedException {
 
-        Properties creds = ConfigReader.loadStagingProperties(); // magically loads all the creds from potential files of src/test/resources
+        Properties config = ConfigReader.loadConfig();
 
         SignInPage signInPage = new SignInPage(driver, wait);
-        signInPage.login(creds.getProperty("username"), creds.getProperty("password"));
+        signInPage.login(config.getProperty("login.username"), config.getProperty("login.password"));
 
         Thread.sleep(3000);
     }

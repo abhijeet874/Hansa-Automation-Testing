@@ -1,2 +1,2 @@
-target/
-src/test/resources/staging.properties
+﻿target/
+src/test/resources/config/staging.properties

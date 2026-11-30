@@ -1,0 +1,3 @@
+app.baseUrl=https://brahmaa-stage-app.web.app
+login.username=<test-user-email>
+login.password=<test-user-password>
