@@ -53,6 +53,13 @@ public class SignUpTest extends BaseTest {
 
         Assert.assertTrue(driver.getCurrentUrl().contains("/hansa/dashboard"),
             "Expected the Hansa dashboard, but was: " + driver.getCurrentUrl());
+
+        signUpPage.openConnectorsFromOthers();
+        signUpPage.openPlivoConnector();
+        signUpPage.enterPlivoCredentials(config.getProperty("plivo.authId"), config.getProperty("plivo.authToken"));
+        signUpPage.clickConnectAccount();
+        signUpPage.selectFirstNumberAndAdd();
+        signUpPage.waitForPlivoActiveNumber();
     }
 
     @Test

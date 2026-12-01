@@ -8,6 +8,7 @@ import org.testng.annotations.Test;
 import hansa.base.BaseTest;
 import hansa.pages.signin.SignInPage;
 import hansa.utils.ConfigReader;
+import hansa.utils.InputDelay;
 
 public class SignInTest extends BaseTest {
 
@@ -20,7 +21,12 @@ public class SignInTest extends BaseTest {
         signInPage.login(config.getProperty("login.username"), config.getProperty("login.password"));
         signInPage.waitForAgentsPage();
 
-        Assert.assertTrue(driver.getCurrentUrl().contains("/agents"),
-                "Expected the agents page after login, but was: " + driver.getCurrentUrl());
+        signInPage.clickHansaAgent();
+        signInPage.waitForHansaDashboard();
+
+        Assert.assertTrue(driver.getCurrentUrl().contains("/hansa/dashboard"),
+                "Expected the Hansa dashboard, but was: " + driver.getCurrentUrl());
+
+        InputDelay.pauseSeconds(3);
     }
 }

@@ -5,6 +5,7 @@ import java.util.Properties;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
@@ -15,6 +16,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import hansa.utils.ConfigReader;
 import hansa.utils.InputDelay;
+import hansa.utils.TourGuard;
 
 public class SignUpPage {
 
@@ -47,6 +49,17 @@ public class SignUpPage {
     private static final By HANSA_AGENT_CARD = By.xpath("//button[contains(., 'Hansa') and contains(., 'AI Recruitment Agent')]");
     private static final By GET_STARTED_BTN = By.xpath("//button[normalize-space()='Get Started']");
     private static final By START_FREE_TRIAL_BTN = By.xpath("//button[normalize-space()='Start Free Trial']");
+    private static final By OTHERS_MENU = By.id("tour-nav-others");
+    private static final By CONNECTORS_MENU_ITEM = By.xpath("//*[normalize-space(text())='Connectors']");
+    private static final By PLIVO_ADD_ACCOUNT_CARD = By.xpath("//button[contains(., 'Plivo') and contains(., 'Add Account')]");
+    private static final By CONNECT_YOUR_ACCOUNT_BTN = By.xpath("//button[contains(., 'Connect Your Account')]");
+    private static final By PLIVO_AUTH_ID_FIELD = By.xpath("//input[@placeholder='Enter Auth ID']");
+    private static final By PLIVO_AUTH_TOKEN_FIELD = By.xpath("//input[@placeholder='Enter Auth Token']");
+    private static final By CONNECT_ACCOUNT_BTN = By.xpath("//button[normalize-space()='Connect Account']");
+    private static final By FIRST_NUMBER_CHECKBOX = By.xpath("(//*[@role='checkbox'] | //input[@type='checkbox'])[1]");
+    private static final By ADD_NUMBERS_BTN = By.xpath("//button[normalize-space()='Add Numbers']");
+    private static final By PLIVO_ACTIVE_ROW = By.xpath("//tr[contains(., 'Plivo') and contains(., 'Active')]");
+
     private static final By INTRO_SKIP_BTN = By.xpath("//button[normalize-space()='Skip']");
     private static final By DASHBOARD_NAV_LINK = By.xpath("//a[@href='/hansa/dashboard']");
     private static final By JOBS_NAV_LINK = By.xpath("//a[@href='/hansa/jobs']");
@@ -233,6 +246,43 @@ public class SignUpPage {
         visible(ONBOARDING_PROGRESS);
     }
 
+    public void openConnectorsFromOthers() {
+        clickWithFallback(OTHERS_MENU);
+        clickWithFallback(CONNECTORS_MENU_ITEM);
+    }
+
+    public void openPlivoConnector() {
+        clickWithFallback(PLIVO_ADD_ACCOUNT_CARD);
+        clickWithFallback(CONNECT_YOUR_ACCOUNT_BTN);
+    }
+
+    public void enterPlivoCredentials(String authId, String authToken) {
+        replaceText(PLIVO_AUTH_ID_FIELD, authId);
+        replaceText(PLIVO_AUTH_TOKEN_FIELD, authToken);
+    }
+
+    public void clickConnectAccount() {
+        clickWithFallback(CONNECT_ACCOUNT_BTN);
+    }
+
+    public void selectFirstNumberAndAdd() {
+        clickWithFallback(FIRST_NUMBER_CHECKBOX);
+        clickWithFallback(ADD_NUMBERS_BTN);
+    }
+
+    public void waitForPlivoActiveNumber() {
+        visible(PLIVO_ACTIVE_ROW);
+    }
+
+    private void replaceText(By locator, String text) {
+        WebElement field = visible(locator);
+        field.click();
+        field.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.DELETE);
+        InputDelay.pause();
+        field.sendKeys(text);
+        InputDelay.pause();
+    }
+
     public void clickLoginLink() {
         visible(LOGIN_LINK).click();
         InputDelay.pause();
@@ -246,6 +296,7 @@ public class SignUpPage {
     }
 
     private void clickWithFallback(By locator) {
+        TourGuard.skipIfPresent(driver);
         WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
         try {
@@ -257,6 +308,7 @@ public class SignUpPage {
     }
 
     private WebElement visible(By locator) {
+        TourGuard.skipIfPresent(driver);
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 }
